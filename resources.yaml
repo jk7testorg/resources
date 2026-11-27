@@ -38,7 +38,7 @@ metadata:
   description: GitOps controller, syncs k8s-manifests to the clusters
   tags: [cd]
   links:
-    - url: http://34.56.26.191/argocd
+    - url: http://34.29.242.32/argocd
       title: ArgoCD
 spec:
   type: cd-server
@@ -63,7 +63,7 @@ metadata:
   description: Static analysis and quality gates
   tags: [quality]
   links:
-    - url: http://35.208.92.122:9000
+    - url: http://.208.92.122:9000
       title: SonarQube
 spec:
   type: code-analysis
@@ -99,7 +99,7 @@ metadata:
   description: kube-prometheus-stack, scrapes all clusters
   tags: [monitoring]
   links:
-    - url: http://34.56.26.191/prometheus
+    - url: http://34.29.242.32/prometheus
       title: Prometheus
 spec:
   type: monitoring
@@ -112,7 +112,7 @@ metadata:
   description: Self-hosted Grafana, dashboards embedded in entity pages
   tags: [monitoring]
   links:
-    - url: http://34.56.26.191/grafana
+    - url: http://34.29.242.32/grafana
       title: Grafana
 spec:
   type: monitoring
