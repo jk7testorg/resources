@@ -127,6 +127,7 @@ metadata:
 spec:
   type: secret-store
   owner: group:default/platform-team
+  system: backstage
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Resource
@@ -137,13 +138,14 @@ metadata:
 spec:
   type: database
   owner: group:default/platform-team
----
-apiVersion: backstage.io/v1alpha1
-kind: Resource
-metadata:
-  name: tfstate-bucket
-  description: GCS bucket holding Terraform state for provisioned clusters
-  tags: [storage]
-spec:
-  type: object-store
-  owner: group:default/platform-team
+  system: backstage
+# ---
+# apiVersion: backstage.io/v1alpha1
+# kind: Resource
+# metadata:
+#   name: tfstate-bucket
+#   description: GCS bucket holding Terraform state for provisioned clusters
+#   tags: [storage]
+# spec:
+#   type: object-store
+#   owner: group:default/platform-team
