@@ -1,0 +1,149 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: jenkins
+  description: Jenkins CI server, GitHub Organization folder with webhook scanning
+  tags: [ci]
+  links:
+    - url: http://35.208.92.122:8080
+      title: Jenkins
+spec:
+  type: ci-server
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: github-actions
+  description: GitHub-hosted CI for repos using ci.yml workflows
+  tags: [ci]
+spec:
+  type: ci-server
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: gitlab-ci
+  description: GitLab CI for repos using .gitlab-ci.yml
+  tags: [ci]
+spec:
+  type: ci-server
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: argocd
+  description: GitOps controller, syncs k8s-manifests to the clusters
+  tags: [cd]
+  links:
+    - url: http://34.56.26.191/argocd
+      title: ArgoCD
+spec:
+  type: cd-server
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: k8s-manifests
+  description: GitOps repository ArgoCD reconciles from
+  tags: [cd, gitops]
+  annotations:
+    github.com/project-slug: jk7testorg/k8s-manifests
+spec:
+  type: git-repository
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: sonarqube
+  description: Static analysis and quality gates
+  tags: [quality]
+  links:
+    - url: http://35.208.92.122:9000
+      title: SonarQube
+spec:
+  type: code-analysis
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: dockerhub-registry
+  description: Container images, jaykumark7/* namespace
+  tags: [registry]
+  links:
+    - url: https://hub.docker.com/u/jaykumark7
+      title: Docker Hub
+spec:
+  type: container-registry
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: github-packages
+  description: Maven registry hosting dssp-shared-lib
+  tags: [registry]
+spec:
+  type: artifact-registry
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: prometheus
+  description: kube-prometheus-stack, scrapes all clusters
+  tags: [monitoring]
+  links:
+    - url: http://34.56.26.191/prometheus
+      title: Prometheus
+spec:
+  type: monitoring
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: grafana
+  description: Self-hosted Grafana, dashboards embedded in entity pages
+  tags: [monitoring]
+  links:
+    - url: http://34.56.26.191/grafana
+      title: Grafana
+spec:
+  type: monitoring
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: vault
+  description: Secrets store, AppRole auth
+  tags: [secrets]
+spec:
+  type: secret-store
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: backstage-postgres
+  description: Catalog and plugin database for the portal
+  tags: [database]
+spec:
+  type: database
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: tfstate-bucket
+  description: GCS bucket holding Terraform state for provisioned clusters
+  tags: [storage]
+spec:
+  type: object-store
+  owner: group:default/platform-team
