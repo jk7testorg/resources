@@ -1,0 +1,7 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: backstage
+  description: The developer portal and what it runs on
+spec:
+  owner: group:default/platform-team
